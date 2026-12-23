@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthesized Aminos — Account required</title>
+<meta name="description" content="Synthesized Aminos supplies qualified researchers. Create an account or sign in to continue.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314264C'/%3E%3Cpath d='M10 9c8 3 4 11 12 14M22 9c-8 3-4 11-12 14' fill='none' stroke='%23C99B72' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box} html,body{margin:0} body{font-family:'Archivo',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;background:#0E1B38;color:#14264C;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  main{flex:1;width:100%;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px}
+  .card{background:#fff;border-radius:10px;max-width:540px;width:100%;margin:auto 0;padding:32px 30px 28px;box-shadow:0 24px 80px rgba(14,27,56,.4)}
+  .eyebrow{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.14em;color:#B5764A;text-align:center}
+  h1{font-size:24px;font-weight:800;margin:10px 0;text-align:center} .intro{font-size:14px;line-height:1.6;color:#4A5468;margin:0 0 18px;text-align:center}
+  .tabs{display:flex;border:1px solid #C9C5BC;border-radius:6px;overflow:hidden;margin-bottom:16px} .tabs button{flex:1;border:0;padding:11px;font:700 14px inherit;font-family:inherit;cursor:pointer;background:#fff;color:#14264C} .tabs button+button{border-left:1px solid #C9C5BC} .tabs button.on{background:#14264C;color:#fff}
+  label.f{display:block;margin-bottom:12px} label.f span{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px}
+  input[type=email],input[type=password],input[type=text]{width:100%;padding:11px 13px;border:1px solid #C9C5BC;border-radius:5px;font:16px inherit;font-family:inherit;color:#14264C;outline:none;background:#fff} input:focus{border-color:#B5764A}
+  .agree h2{font-size:14px;font-weight:700;margin:6px 0 8px} .agree ol{font-size:13px;line-height:1.55;color:#4A5468;margin:0 0 16px;padding-left:20px} .agree li{margin-bottom:5px}
+  .tick{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;cursor:pointer} .tick input{margin-top:2px;width:16px;height:16px;flex-shrink:0}
+  #sig{font-style:italic;background:#FFFDF9} .signed{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.04em;color:#8A8578;margin-top:8px}
+  .msg{margin-top:14px;border-radius:6px;padding:10px 12px;font-size:13.5px;line-height:1.5} .err{background:#FBEAEA;border:1px solid #E4B5B5;color:#9A3232} .ok{background:#EEF4EC;border:1px solid #BFD3B8;color:#2F5A2A;margin:0 0 14px}
+  .row{display:flex;gap:12px;margin-top:20px} .go{flex:2;background:#B5764A;color:#fff;border:0;border-radius:5px;padding:14px;font:700 15px inherit;font-family:inherit;cursor:pointer} .go:hover{background:#A2653C} .go:disabled{opacity:.7;cursor:default}
+  .exit{flex:1;display:flex;align-items:center;justify-content:center;border:1px solid #C9C5BC;border-radius:5px;padding:14px;font-size:15px;font-weight:600;color:#4A5468;text-decoration:none}
+  .links{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:13px} .links a{font-weight:600;color:#B5764A} .links a.q{color:#4A5468}
+  a{color:#B5764A} footer{width:100%;max-width:760px;padding:8px 20px 28px;text-align:center;font-size:12.5px;line-height:1.7;color:#B9C0CE} footer a{color:#B9C0CE;margin:0 8px}
+  #policy{position:fixed;inset:0;background:#F7F6F3;overflow-y:auto;z-index:10} #policy .bar{background:#14264C;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:.02em} #policy .bar a{color:#E8E3DB;border:1px solid #3A4A6E;border-radius:4px;padding:8px 14px;font-size:13.5px;font-weight:600;text-decoration:none}
+  #policy .in{max-width:760px;margin:0 auto;padding:32px 24px 80px} #policy nav{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid #E3E0D9;margin-bottom:28px} #policy nav a{padding:8px 2px 12px;font-weight:700;font-size:14.5px;color:#4A5468;text-decoration:none}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="eyebrow">RESEARCH USE AGREEMENT</div>
+    <h1 id="title">Create your account</h1>
+    <p class="intro" id="intro">Synthesized Aminos sells only to qualified researchers aged 21 and over. Create a free account and sign the agreement to view the catalog.</p>
+    <form id="f" novalidate>
+      <div class="tabs" id="tabs"><button type="button" id="tabUp" class="on">Create account</button><button type="button" id="tabIn">Sign in</button></div>
+      <div class="msg ok" id="note" hidden></div>
+      <label class="f" id="emailRow"><span>Email address</span><input type="email" id="email" name="email" autocomplete="email" placeholder="you@lab.org"></label>
+      <label class="f" id="pwRow"><span id="pwLabel">Create a password</span><input type="password" id="pw" name="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+      <div class="agree" id="agree">
+        <h2>By signing below, I agree that:</h2>
+        <ol>
+          <li>I am at least 21 years old and a qualified researcher.</li>
+          <li>Any products I order are for laboratory research use only.</li>
+          <li>They will not be used for human or animal consumption, or for any medical, diagnostic or cosmetic purpose.</li>
+          <li>I will not sell or give them to anyone for those uses.</li>
+          <li>The information I give is true, and my typed name below is my electronic signature.</li>
+        </ol>
+        <label class="tick"><input type="checkbox" id="cert"><span>I have read and agree to the Research Use Agreement and the <a href="#terms">Terms of Sale</a>.</span></label>
+        <label class="f" style="margin-top:14px;margin-bottom:0"><span>Type your first and last name to sign</span><input type="text" id="sig" autocomplete="name" placeholder="Full legal name"></label>
+        <div class="signed" id="signed"></div>
+      </div>
+      <div class="msg err" id="err" hidden></div>
+      <div class="row"><button class="go" id="go" type="submit">Create account and enter</button><a class="exit" href="https://www.google.com">Exit</a></div>
+      <div class="links" id="links" hidden><a href="#" id="alt"></a><a href="#" id="forgot" class="q">Forgot password?</a></div>
+    </form>
+  </div>
+</main>
+<footer>
+  <div>Need help? <a href="mailto:connect@synthesizedaminos.com" style="color:#C99B72;margin:0">connect@synthesizedaminos.com</a></div>
+  <div><a href="#terms">Terms of Sale</a><a href="#privacy">Privacy Policy</a><a href="#refund-policy">Refund Policy</a><a href="#shipping-policy">Shipping Policy</a></div>
+  <div>All products are furnished for laboratory research use only and are not for human consumption.</div>
+</footer>
+<div id="policy" hidden>
+  <div class="bar"><span>SYNTHESIZED AMINOS</span><a href="#">← Back</a></div>
+  <div class="in">
+    <nav><a href="#terms">Terms of Sale</a><a href="#privacy">Privacy</a><a href="#refund-policy">Refunds</a><a href="#shipping-policy">Shipping</a></nav>
+    <div id="p-terms" hidden>
+<div>
+      <h1 style="font-size:32px;line-height:1.15;font-weight:800;color:#14264C;margin:0 0 6px;">Terms of Sale</h1>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.08em;color:#8A8578;margin-bottom:22px;">EFFECTIVE NOVEMBER 24, 2026</div>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">These terms apply to every order placed with Synthesized Aminos (“we”, “us”) through synthesizedaminos.com. By placing an order you agree to them.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">1. Who may buy</h2>
+      <ul style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:4px;">
+        <li>You must be at least 21 years old and a qualified researcher buying for laboratory research.</li>
+        <li>Each time you visit the site you sign our Research Use Agreement by ticking a box and typing your full name. It applies to any order you place during that visit.</li>
+        <li>We may ask for more information to confirm your details, and we may refuse or cancel any order.</li>
+      </ul>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">2. Research use only</h2>
+      <ul style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:4px;">
+        <li>All products are sold for in vitro laboratory research and analytical use only.</li>
+        <li>They are not drugs, foods, dietary supplements or cosmetics. They are not for human or animal consumption or administration, or for any diagnostic or therapeutic use.</li>
+        <li>Nothing on this site is medical advice, and no statement on it has been evaluated by the Food and Drug Administration.</li>
+        <li>You are responsible for handling, storing and disposing of products safely, and for following the laws that apply to you.</li>
+        <li>You may not resell or transfer products except to other qualified researchers for research use.</li>
+      </ul>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">3. Orders and prices</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Prices are in U.S. dollars and can change without notice. An order is accepted when we confirm it by email. If a price or product listing is wrong, we may cancel the order and refund anything you paid.</p>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Discount codes apply to products, not shipping. One code can be used per order.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">4. Payment</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">We accept Cash App, Zelle and Venmo. Orders are processed once we confirm your payment.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">5. Shipping and returns</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Shipping is covered by our <a href="#shipping-policy" style="color:#B5764A;font-weight:600;">Shipping Policy</a> and returns by our <a href="#refund-policy" style="color:#B5764A;font-weight:600;">Refund Policy</a>. Both are part of these terms.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">6. Product information</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Each product page states the product’s specification. Where a third-party test report is available, it is linked on the product page. Product photos are illustrations, and the appearance of a vial can differ between lots.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">7. Warranties and liability</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Products are sold “as is” for research use. To the extent the law allows, we make no other warranties, including warranties of merchantability or fitness for a particular purpose. Our total liability for any order is limited to the amount you paid for it. We are not liable for indirect or consequential losses, or for any use of a product outside these terms.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">8. Indemnity</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">You agree to cover any claims, losses and costs that result from your misuse of a product or your breach of these terms.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">9. Governing law</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">These terms are governed by the laws of the U.S. state in which Synthesized Aminos is organized, without regard to its conflict-of-law rules.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">10. Changes and contact</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">We may update these terms. The version posted when you place an order applies to that order. Questions: <a href="mailto:connect@synthesizedaminos.com" style="color:#B5764A;font-weight:600;">connect@synthesizedaminos.com</a>.</p>
+      </div>
+    </div>
+    <div id="p-privacy" hidden>
+<div>
+      <h1 style="font-size:32px;line-height:1.15;font-weight:800;color:#14264C;margin:0 0 6px;">Privacy Policy</h1>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.08em;color:#8A8578;margin-bottom:22px;">EFFECTIVE NOVEMBER 24, 2026</div>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">This policy explains what information Synthesized Aminos collects through synthesizedaminos.com and how we use it.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">What we collect</h2>
+      <ul style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:4px;">
+        <li><strong style="color:#14264C;">Order details:</strong> your name, email, shipping address, company or lab, the products you order and how you paid.</li>
+        <li><strong style="color:#14264C;">Research Use Agreement:</strong> the name you type as your signature when you enter the site, and the date and time you sign. It is sent to us only if you place an order.</li>
+        <li><strong style="color:#14264C;">Messages:</strong> anything you send us by email.</li>
+      </ul>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">We do not collect or store payment card numbers. Cash App, Zelle and Venmo payments are handled by those services under their own privacy policies.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">How we use it</h2>
+      <ul style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:4px;">
+        <li>To process, ship and invoice your orders and to contact you about them.</li>
+        <li>To keep a record that each buyer agreed to research use only.</li>
+        <li>To prevent fraud and to meet legal, tax and regulatory obligations.</li>
+      </ul>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">We do not sell your personal information, and we do not use it for third-party advertising.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Who we share it with</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">We share information only with service providers that help us run the business: website hosting, order automation, invoicing and accounting software, payment providers and shipping carriers. They may use it only to provide those services. We may also disclose information when the law requires it.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Storage in your browser</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">The site does not keep your signature in your browser: you sign each time you visit. It does not use advertising or analytics trackers. Fonts are loaded from Google Fonts, which receives your IP address to deliver them.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">How long we keep it</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Order records and signed agreements are kept for as long as we need them for legal, tax and regulatory purposes.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Your choices</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Email <a href="mailto:connect@synthesizedaminos.com" style="color:#B5764A;font-weight:600;">connect@synthesizedaminos.com</a> to ask for a copy of your information, to correct it, or to have it deleted. We will act on your request unless we must keep a record for legal or compliance reasons.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Security</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">The site uses an encrypted connection (HTTPS), and we limit access to your information to the people and services that need it. No system is completely secure.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Age</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">This site is for adults aged 21 and over. We do not knowingly collect information from anyone under 21.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Changes and contact</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">We may update this policy and will post the new version here with its effective date. Questions: <a href="mailto:connect@synthesizedaminos.com" style="color:#B5764A;font-weight:600;">connect@synthesizedaminos.com</a>.</p>
+      </div>
+    </div>
+    <div id="p-refund" hidden>
+<div>
+      <h1 style="font-size:32px;line-height:1.15;font-weight:800;color:#14264C;margin:0 0 6px;">Refund Policy</h1>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.08em;color:#8A8578;margin-bottom:22px;">EFFECTIVE NOVEMBER 24, 2026</div>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Our products are temperature-sensitive research materials, so we cannot take them back once they have shipped. This policy explains when we replace or refund an order.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Returns</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">We do not accept returns or exchanges of shipped products, opened or unopened.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">When we replace or refund</h2>
+      <ul style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:4px;">
+        <li>The product arrived damaged.</li>
+        <li>You received the wrong product or the wrong size.</li>
+        <li>An item was missing from your order.</li>
+      </ul>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Email <a href="mailto:connect@synthesizedaminos.com" style="color:#B5764A;font-weight:600;">connect@synthesizedaminos.com</a> within 7 days of delivery with your order number and photos of the product and its packaging. Once we confirm the problem, we will send a replacement at no charge. If we cannot replace the item, we will refund it.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Cancellations</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">You can cancel an order for a full refund at any time before it ships. Email us as soon as possible: orders paid before 2pm ET usually ship the same day.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">How refunds are paid</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Refunds are sent to the payment method you used (Cash App, Zelle or Venmo) within 5 business days of approval. The original shipping charge is refunded when the refund is due to our error or to damage in transit.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Lost packages</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Packages lost by the carrier are covered in our <a href="#shipping-policy" style="color:#B5764A;font-weight:600;">Shipping Policy</a>.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Problems with an order</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">If something is wrong with your order, contact us first at <a href="mailto:connect@synthesizedaminos.com" style="color:#B5764A;font-weight:600;">connect@synthesizedaminos.com</a> so we can put it right.</p>
+      </div>
+    </div>
+    <div id="p-shipping" hidden>
+<div>
+      <h1 style="font-size:32px;line-height:1.15;font-weight:800;color:#14264C;margin:0 0 6px;">Shipping Policy</h1>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.08em;color:#8A8578;margin-bottom:22px;">EFFECTIVE NOVEMBER 24, 2026</div>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Where we ship</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">We ship within the United States only.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Processing time</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Orders ship the same day when payment is confirmed before 2pm ET, Monday through Friday. Orders confirmed after 2pm ET, on weekends or on holidays ship the next business day.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Shipping rates</h2>
+      <ul style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:4px;">
+        <li>Orders under $150: $12 flat rate.</li>
+        <li>Orders of $150 or more: free shipping. The $150 is your product total before any discount code.</li>
+      </ul>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Delivery time and tracking</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Delivery typically takes 2 to 5 business days after the order ships. We email a tracking number as soon as the shipping label is created.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Delivery address</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Please check your address before you order. If a package is returned to us as undeliverable, we will contact you to arrange reshipping, and a new shipping charge applies.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">Lost or damaged packages</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">If tracking shows no movement for 7 business days, or shows a delivery you did not receive, email <a href="mailto:connect@synthesizedaminos.com" style="color:#B5764A;font-weight:600;">connect@synthesizedaminos.com</a> within 7 days and we will trace the package and reship or refund it. For damaged items, see our <a href="#refund-policy" style="color:#B5764A;font-weight:600;">Refund Policy</a>.</p>
+      <h2 style="font-size:17px;font-weight:800;color:#14264C;margin:28px 0 8px;">When your order arrives</h2>
+      <p style="font-size:14.5px;line-height:1.7;color:#4A5468;margin:0 0 12px;text-wrap:pretty;">Store products in a dark, cold, dry place as soon as they arrive.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var URL_ = 'https://hiiwpdlrbvhkrfrkghgo.supabase.co'.replace(/\/+$/, ''), KEY = 'sb_publishable_CnVB_L7WoxrX79AN7QKikw_MoevCJRs', $ = function (id) { return document.getElementById(id); };
+  var mode = 'signup', session = null, busy = false;
+  var T = {
+    signup: ['Create your account', 'Synthesized Aminos sells only to qualified researchers aged 21 and over. Create a free account and sign the agreement to view the catalog.', 'Create account and enter'],
+    signin: ['Sign in', 'Welcome back. Sign in to view the catalog.', 'Sign in'],
+    agree: ['Sign to enter', 'One more step: please sign the Research Use Agreement to view the catalog.', 'Sign and enter'],
+    forgot: ['Reset your password', 'Enter the email for your account and we will send you a link to choose a new password.', 'Send reset link'],
+    reset: ['Choose a new password', 'Enter a new password for your account.', 'Save password'],
+    opening: ['Opening the catalog…', 'One moment while we confirm your account.', 'Please wait…']
+  };
+  function stored() { try { return JSON.parse(localStorage.getItem('sa-auth') || 'null'); } catch (e) { return null; } }
+  function save(s) { try { if (s) localStorage.setItem('sa-auth', JSON.stringify(s)); else localStorage.removeItem('sa-auth'); } catch (e) {} }
+  function agreed(u) { var m = (u && u.user_metadata) || {}; return !!(m.rua_signed_name && m.rua_signed_at); }
+  function sessFrom(d) { return { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600), user: d.user }; }
+  function show(el, on) { el.hidden = !on; }
+  function setErr(t) { $('err').textContent = t || ''; show($('err'), !!t); }
+  function setNote(t) { $('note').textContent = t || ''; show($('note'), !!t); }
+  function render() {
+    var t = T[mode], is = function () { return [].indexOf.call(arguments, mode) >= 0; };
+    $('title').textContent = t[0]; $('intro').textContent = t[1]; $('go').textContent = busy ? 'Please wait…' : t[2]; $('go').disabled = busy || mode === 'opening';
+    show($('tabs'), is('signup', 'signin')); $('tabUp').className = mode === 'signup' ? 'on' : ''; $('tabIn').className = mode === 'signin' ? 'on' : '';
+    show($('emailRow'), is('signup', 'signin', 'forgot')); show($('pwRow'), is('signup', 'signin', 'reset')); show($('agree'), is('signup', 'agree'));
+    $('pwLabel').textContent = mode === 'signup' ? 'Create a password' : mode === 'reset' ? 'New password' : 'Password';
+    $('pw').autocomplete = mode === 'signin' ? 'current-password' : 'new-password'; $('pw').placeholder = mode === 'signin' ? 'Your password' : 'At least 8 characters';
+    show($('links'), is('signin', 'forgot', 'agree', 'reset')); show($('forgot'), mode === 'signin');
+    $('alt').textContent = mode === 'signin' ? 'New here? Create an account' : mode === 'forgot' ? 'Back to sign in' : 'Use a different account';
+    $('signed').textContent = 'Signed ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  function go(m, note) { mode = m; busy = false; setErr(''); setNote(note || ''); $('pw').value = ''; render(); }
+  function call(path, o) {
+    o = o || {}; var h = { apikey: KEY, 'Content-Type': 'application/json' }; if (o.token) h.Authorization = 'Bearer ' + o.token;
+    return fetch(URL_ + path, { method: o.method || 'POST', headers: h, body: o.body ? JSON.stringify(o.body) : undefined }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (d) {
+        if (!res.ok) { var e = new Error(d.msg || d.error_description || d.message || 'Something went wrong. Please try again.'); e.code = d.error_code || d.error || d.code || ''; e.status = res.status; throw e; }
+        return d;
+      });
+    });
+  }
+  function errText(e) {
+    var c = e && e.code;
+    if (c === 'invalid_credentials') return 'That email and password do not match an account.';
+    if (c === 'user_already_exists' || c === 'email_exists') return 'An account with this email already exists. Choose Sign in instead.';
+    if (c === 'email_not_confirmed') return 'Please confirm your email first, using the link we sent you.';
+    if (c === 'weak_password') return 'Please choose a stronger password (at least 8 characters).';
+    if (c === 'over_email_send_rate_limit' || (e && e.status === 429)) return 'Too many attempts just now. Please wait a few minutes and try again.';
+    if (e && e.name === 'TypeError') return 'We could not reach the sign-in service. Check your connection and try again.';
+    return (e && e.message) || 'Something went wrong. Please try again.';
+  }
+  function b64bytes(s) { var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function fresh(s) {
+    if (s.expires_at && s.expires_at - 300 > Date.now() / 1000) return Promise.resolve(s);
+    return call('/auth/v1/token?grant_type=refresh_token', { body: { refresh_token: s.refresh_token } }).then(function (d) { var n = sessFrom(d); save(n); return n; });
+  }
+  // Signed-in and agreement on file: fetch the key (only signed-in accounts can read it), unlock the store, and hand the page over to it.
+  var opening = false;
+  function openStore(s) {
+    if (opening) return Promise.resolve();
+    opening = true; session = s; save(s); mode = 'opening'; busy = false; setErr(''); setNote(''); render();
+    return fresh(s).then(function (cur) {
+      session = cur;
+      return call('/rest/v1/store_keys?select=key&id=eq.main', { method: 'GET', token: cur.access_token });
+    }).then(function (rows) {
+      if (!rows || !rows.length || !rows[0].key) throw new Error('nokey');
+      var keyBytes = b64bytes(rows[0].key);
+      // The sealed store is a separate file, so nothing of it is in this page.
+      return fetch('store.bin', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('nostore'); return r.arrayBuffer(); }).then(function (ab) {
+        var raw = new Uint8Array(ab);
+        return crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']).then(function (k) {
+          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.subarray(0, 12) }, k, raw.subarray(12));
+        });
+      });
+    }).then(function (buf) {
+      var html = new TextDecoder().decode(buf);
+      window.__saVault = true;
+      try { if (/^#(access_token|error)/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      document.open(); document.write(html); document.close();
+    }).catch(function (e) {
+      opening = false;
+      if (!document.getElementById('f')) return;   // the store already took over the page
+      if (e && e.name === 'TypeError') return go('signin', ''), setErr('We could not reach the sign-in service. Check your connection and try again.');
+      if (e && (e.status === 401 || e.status === 403 || e.code === 'refresh_token_not_found' || e.status === 400)) { save(null); session = null; go('signin'); return setErr('Your sign-in has expired. Please sign in again.'); }
+      go('signin'); setErr('We could not open the catalog. Please try again, or contact connect@synthesizedaminos.com.');
+    });
+  }
+  function submit(ev) {
+    if (ev) ev.preventDefault();
+    if (busy || mode === 'opening') return;
+    var email = $('email').value.trim().toLowerCase(), pw = $('pw').value, sig = $('sig').value.trim();
+    if ((mode === 'signup' || mode === 'signin' || mode === 'forgot') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return setErr('Please enter a valid email address.');
+    if ((mode === 'signup' || mode === 'reset') && pw.length < 8) return setErr('Please choose a password of at least 8 characters.');
+    if (mode === 'signin' && !pw) return setErr('Please enter your password.');
+    var signing = mode === 'signup' || mode === 'agree';
+    if (signing && !$('cert').checked) return setErr('Please tick the box to agree.');
+    if (signing && sig.split(/\s+/).filter(Boolean).length < 2) return setErr('Please type your first and last name to sign.');
+    var agreement = { full_name: sig, rua_version: 'RUA-1.0', rua_signed_name: sig, rua_signed_at: new Date().toISOString() };
+    busy = true; setErr(''); setNote(''); render();
+    var p;
+    if (mode === 'signup') p = call('/auth/v1/signup', { body: { email: email, password: pw, data: agreement } }).then(function (d) {
+      if (d.access_token) return openStore(sessFrom(d));
+      go('signin', 'Account created. Check your email for a confirmation link, then sign in here.');
+    });
+    else if (mode === 'signin') p = call('/auth/v1/token?grant_type=password', { body: { email: email, password: pw } }).then(function (d) {
+      var s = sessFrom(d); if (agreed(s.user)) return openStore(s);
+      session = s; save(s); go('agree');
+    });
+    else if (mode === 'agree' || mode === 'reset') p = call('/auth/v1/user', { method: 'PUT', token: session.access_token, body: mode === 'reset' ? { password: pw } : { data: agreement } }).then(function (u) {
+      session.user = u; save(session);
+      if (agreed(u)) return openStore(session);
+      go('agree', 'Password saved. Please sign the agreement to continue.');
+    });
+    else p = call('/auth/v1/recover?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { body: { email: email } }).then(function () {
+      go('signin', 'If an account exists for that email, a password reset link is on its way.');
+    });
+    p.catch(function (e) { busy = false; render(); setErr(errText(e)); });
+  }
+  // Policy pages are public: /#terms, /#privacy, /#refund-policy, /#shipping-policy
+  var P = { '#terms': 'p-terms', '#privacy': 'p-privacy', '#refund-policy': 'p-refund', '#shipping-policy': 'p-shipping' };
+  function route() {
+    var id = P[location.hash]; show($('policy'), !!id);
+    ['p-terms', 'p-privacy', 'p-refund', 'p-shipping'].forEach(function (x) { show($(x), x === id); });
+    if (id) $('policy').scrollTop = 0;
+    else if (mode !== 'opening' && !busy) { var st = stored(); if (st && st.access_token && agreed(st.user) && (mode === 'signup' || mode === 'signin') && !$('email').value) openStore(st); }
+  }
+  window.addEventListener('hashchange', route);
+  $('f').addEventListener('submit', submit);
+  $('tabUp').onclick = function () { go('signup'); }; $('tabIn').onclick = function () { go('signin'); };
+  $('forgot').onclick = function (e) { e.preventDefault(); go('forgot'); };
+  $('alt').onclick = function (e) { e.preventDefault(); if (mode === 'signin') go('signup'); else if (mode === 'forgot') go('signin'); else { save(null); session = null; go('signin'); } };
+  // Start: finish an emailed link, reopen a remembered sign-in, or show the form.
+  var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (h.get('access_token') && h.get('refresh_token')) {
+    var tok = h.get('access_token'), rt = h.get('refresh_token'), typ = h.get('type'), exp = Number(h.get('expires_at')) || Math.floor(Date.now() / 1000) + 3600;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    mode = 'opening'; render();
+    call('/auth/v1/user', { method: 'GET', token: tok }).then(function (u) {
+      session = { access_token: tok, refresh_token: rt, expires_at: exp, user: u }; save(session);
+      if (typ === 'recovery') return go('reset');
+      if (agreed(u)) return openStore(session);
+      go('agree');
+    }).catch(function () { go('signin'); setErr('That link has expired. Please sign in, or ask for a new reset link.'); });
+  } else if (h.get('error_description')) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    go('signin'); setErr('That link has expired or was already used. Please ask for a new one.');
+  } else {
+    route();
+    var s = stored();
+    if (s && s.access_token && agreed(s.user) && !P[location.hash]) openStore(s);
+    else if (s && s.access_token && !P[location.hash]) { session = s; go('agree'); }
+    else render();
+  }
+})();
+</script>
+</body>
+</html>
